@@ -9,7 +9,10 @@
         <h1>Қайырлы күн!</h1>
         <p>Студенттер қауымдастығының бүгінгі көрінісі.</p>
     </div>
-    <a class="button button-light" asp-controller="Students" asp-action="Create">＋ Студент қосу</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="button button-light" asp-controller="Students" asp-action="Create">＋ Студент қосу</a>
+    }
 </section>
 
 <section class="stats-grid" aria-label="Студенттер статистикасы">

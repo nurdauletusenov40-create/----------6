@@ -22,7 +22,10 @@
         <h1>@Model.FirstName @Model.LastName</h1>
         <p>@Model.Specialty</p>
     </div>
-    <div class="profile-actions"><a class="button button-light" asp-action="Edit" asp-route-id="@Model.Id">✎ Профильді өңдеу</a></div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="profile-actions"><a class="button button-light" asp-action="Edit" asp-route-id="@Model.Id">✎ Профильді өңдеу</a></div>
+    }
 </section>
 <section class="profile-details">
     <article class="detail-card"><span>Электрондық пошта</span><strong>@Model.Email</strong></article>

@@ -5,7 +5,10 @@
 
 <section class="page-heading">
     <div><span class="eyebrow">КАМПУС ҚАУЫМДАСТЫҒЫ</span><h1>Студенттер</h1><p>Студент профильдерін іздеу және басқару.</p></div>
-    <div class="heading-actions"><a class="button button-primary" asp-action="Create">＋ Студент қосу</a></div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="heading-actions"><a class="button button-primary" asp-action="Create">＋ Студент қосу</a></div>
+    }
 </section>
 
 <section class="panel">
@@ -32,7 +35,10 @@
                 {
                     <a class="button button-quiet" asp-action="Index">Іздеуді тазарту</a>
                 }
-                <a class="button button-primary" asp-action="Create">＋ Студент қосу</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="button button-primary" asp-action="Create">＋ Студент қосу</a>
+                }
             </div>
         </div>
     }
@@ -63,8 +69,11 @@
                             <td>#@student.Id.ToString("D4")</td>
                             <td><div class="row-actions">
                                 <a class="icon-button" asp-action="Details" asp-route-id="@student.Id" title="Профильді көру" aria-label="Профильді көру">↗</a>
-                                <a class="icon-button" asp-action="Edit" asp-route-id="@student.Id" title="Өңдеу" aria-label="Өңдеу">✎</a>
-                                <a class="icon-button delete" asp-action="Delete" asp-route-id="@student.Id" title="Өшіру" aria-label="Өшіру">×</a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a class="icon-button" asp-action="Edit" asp-route-id="@student.Id" title="Өңдеу" aria-label="Өңдеу">✎</a>
+                                    <a class="icon-button delete" asp-action="Delete" asp-route-id="@student.Id" title="Өшіру" aria-label="Өшіру">×</a>
+                                }
                             </div></td>
                         </tr>
                     }

@@ -2,11 +2,13 @@ using CampusConnect.Data;
 using CampusConnect.Models;
 using CampusConnect.Services;
 using CampusConnect.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace CampusConnect.Controllers;
 
+[Authorize]
 public sealed class StudentsController(
     AppDbContext db,
     ProfileImageStorage imageStorage) : Controller
@@ -57,11 +59,13 @@ public sealed class StudentsController(
         return student is null ? NotFound() : View(student);
     }
 
+    [Authorize(Roles = "Admin")]
     public IActionResult Create() => View(new StudentFormViewModel());
 
     [HttpPost, RequestSizeLimit(3 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 3 * 1024 * 1024)]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(StudentFormViewModel model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
@@ -115,6 +119,7 @@ public sealed class StudentsController(
         return RedirectToAction(nameof(Details), new { id = student.Id });
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
     {
         var student = await db.Students.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
@@ -129,6 +134,7 @@ public sealed class StudentsController(
     [HttpPost, RequestSizeLimit(3 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 3 * 1024 * 1024)]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int id, StudentFormViewModel model, CancellationToken cancellationToken)
     {
         var student = await db.Students.FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
@@ -197,6 +203,7 @@ public sealed class StudentsController(
         return RedirectToAction(nameof(Details), new { id });
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
         var student = await db.Students.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
@@ -205,6 +212,7 @@ public sealed class StudentsController(
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken cancellationToken)
     {
         var student = await db.Students.FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
